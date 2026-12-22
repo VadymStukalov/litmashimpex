@@ -21,3 +21,58 @@
     line-height: 2;
   }
 }
+
+.gpc-detailed {
+  font-size: 14px;
+  background-color: red;
+  // display: block;
+  padding: 8px 12px;
+  color: wheat;
+  border-radius: 8px;
+}
+
+.auxiliary__details-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+
+  width: fit-content;
+  min-height: 46px;
+  padding: 10px 24px;
+  margin-top: 24px;
+
+  font-family: "Inter Tight", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+
+  color: #555353;
+  background-color: transparent;
+  border: 1px solid #fa8316;
+  border-radius: 4px;
+
+  text-decoration: none;
+
+  transition: background-color 0.25s ease, color 0.25s ease;
+
+  span {
+    font-size: 20px;
+    line-height: 1;
+    transition: transform 0.25s ease;
+  }
+
+  &:hover {
+    background-color: #fa8316;
+    color: #292929;
+
+    span {
+      transform: translateX(4px);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid #555353;
+    outline-offset: 3px;
+  }
+}

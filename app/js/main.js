@@ -219,3 +219,93 @@ function switchLanguage(event) {
 langLink.forEach((link) => {
   link.addEventListener("click", switchLanguage);
 });
+
+// footer copy year
+
+const footerDate = document.querySelector(".footer__copy-year");
+
+footerDate.innerHTML = new Date().getFullYear();
+
+// calculator
+
+// ===================================
+// GPC CALCULATOR
+// ===================================
+
+(() => {
+  const form = document.querySelector("#gpc-calculator");
+
+  if (!form) return;
+
+  const result = document.querySelector("#result");
+  const perTon = document.querySelector("#per-ton");
+
+  // Определение языка страницы
+
+  const isRu = document.documentElement.lang === "ru";
+
+  // Локализация сообщений
+
+  const messages = {
+    error: isRu ? "Проверьте параметры" : "Перевірте параметри",
+
+    perTon: isRu ? " кг на тонну металла" : " кг на тонну металу",
+  };
+
+  // Форматирование чисел
+
+  const formatter = new Intl.NumberFormat(isRu ? "ru-RU" : "uk-UA", {
+    maximumFractionDigits: 2,
+  });
+
+  // Расчёт расхода GPC
+
+  function calculateGPC() {
+    const data = new FormData(form);
+
+    const mass = Number(data.get("mass"));
+    const initial = Number(data.get("initial"));
+    const target = Number(data.get("target"));
+    const purity = Number(data.get("purity"));
+    const efficiency = Number(data.get("efficiency"));
+
+    // Проверка параметров
+
+    if (
+      !form.checkValidity() ||
+      target < initial ||
+      target >= (purity * efficiency) / 100
+    ) {
+      result.textContent = messages.error;
+      perTon.textContent = "";
+      return;
+    }
+
+    // Формула расчёта
+
+    const carbonIncrease = (target - initial) / 100;
+    const carbonFraction = purity / 100;
+    const recovery = efficiency / 100;
+
+    const requiredGPC = (mass * carbonIncrease) / (carbonFraction * recovery);
+
+    // Вывод результата
+
+    result.textContent = formatter.format(requiredGPC) + " кг";
+
+    perTon.textContent =
+      formatter.format((requiredGPC / mass) * 1000) + messages.perTon;
+  }
+
+  // Пересчёт при изменении параметров
+
+  form.addEventListener("input", calculateGPC);
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+  });
+
+  // Первоначальный расчёт
+
+  calculateGPC();
+})();

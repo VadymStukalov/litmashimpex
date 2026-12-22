@@ -50,3 +50,423 @@
     height: 100%;
   }
 }
+
+// FURAN overview and its two detail pages. Other resin pages are unchanged.
+.furan-page {
+  padding: 50px 0 85px;
+}
+.furan-page .furan-page__intro {
+  max-width: 850px;
+  margin: 0 auto 36px;
+  text-align: center;
+}
+.furan-page .furan-page__title {
+  margin: 0 0 16px;
+}
+.furan-page .furan-page__intro p {
+  font-size: 18px;
+  line-height: 1.65;
+}
+.furan-page .furan-page__directions {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+.furan-page .furan-page__direction {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid #dedfdd;
+  border-radius: 10px;
+  background: #fff;
+  overflow: hidden;
+}
+.furan-page .furan-page__direction-image {
+  display: block;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  background-color: #f0f1ef;
+  overflow: hidden;
+}
+.furan-page .furan-page__direction-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.furan-page .furan-page__direction-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 24px 26px;
+}
+.furan-page .furan-page__direction-content h2 {
+  margin: 0 0 12px;
+  font-size: 24px;
+  line-height: 1.3;
+  font-weight: 700;
+  color: #414141;
+}
+.furan-page .furan-page__direction-content p {
+  margin: 0 0 22px;
+  font-size: 17px;
+  line-height: 1.65;
+}
+.furan-page .furan-page__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 45px;
+  margin-top: auto;
+  padding: 12px 20px;
+  background-color: #43844a;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+.furan-page .furan-page__link:hover,
+.furan-page .furan-page__link:focus-visible {
+  background-color: #326638;
+  color: #fff;
+}
+.furan-page .furan-page__link:focus-visible,
+.furan-page .furan-page__back:focus-visible {
+  outline: 2px solid #326638;
+  outline-offset: 4px;
+}
+.furan-page .furan-page__information,
+.furan-page .furan-page__product {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+  align-items: start;
+}
+.furan-page .furan-page__description {
+  font-size: 17px;
+  line-height: 1.8;
+}
+.furan-page .furan-page__description p {
+  margin: 0 0 16px;
+}
+.furan-page .furan-page__description h2,
+.furan-page .furan-page__benefits h2,
+.furan-page .furan-page__benefits h3 {
+  margin: 0 0 14px;
+  font-size: 23px;
+  line-height: 1.3;
+  font-weight: 700;
+}
+.furan-page .furan-page__model {
+  color: #386d3e;
+  font-size: 29px;
+  overflow-wrap: anywhere;
+}
+.furan-page .furan-page__description .furan-page__link {
+  margin-top: 6px;
+}
+.furan-page .furan-page__plain-list {
+  margin: 0 0 16px;
+  padding-left: 23px;
+  list-style: disc;
+}
+.furan-page .furan-page__plain-list li {
+  list-style: disc;
+}
+.furan-page .furan-page__benefits {
+  padding: 24px 28px;
+  background-color: #f3f6f3;
+  border-radius: 10px;
+}
+.furan-page .furan-page__benefits ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.furan-page .furan-page__benefits li {
+  position: relative;
+  padding-left: 23px;
+  font-size: 16px;
+  line-height: 1.6;
+  list-style: none;
+}
+.furan-page .furan-page__benefits li + li {
+  margin-top: 10px;
+}
+.furan-page .furan-page__benefits li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.4em;
+  width: 11px;
+  height: 6px;
+  border-left: 2px solid #43844a;
+  border-bottom: 2px solid #43844a;
+  transform: rotate(-45deg);
+}
+.furan-page .furan-page__gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1.78fr) minmax(0, 1.08fr) minmax(0, 1.78fr);
+  align-items: center;
+  gap: 16px;
+  margin-top: 36px;
+}
+.furan-page .furan-page__gallery-image {
+  display: block;
+  min-width: 0;
+}
+.furan-page .furan-page__gallery-image img,
+.furan-page .furan-page__product-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+.furan-page .furan-page__product-image {
+  margin: 0;
+}
+.furan-page .furan-page__product-image figcaption {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #696969;
+  margin-top: 8px;
+}
+.furan-page .furan-page__section {
+  margin-top: 52px;
+}
+.furan-page .furan-page__section > h2 {
+  font-size: 25px;
+  line-height: 1.3;
+  color: #414141;
+  font-weight: 700;
+  margin: 0 0 24px;
+}
+.furan-page .furan-page__feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.furan-page .furan-page__feature-grid article {
+  padding: 20px 22px;
+  background: #f3f6f3;
+  border-radius: 8px;
+}
+.furan-page .furan-page__feature-grid h3 {
+  margin: 0 0 8px;
+  color: #386d3e;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.furan-page .furan-page__feature-grid p {
+  line-height: 1.65;
+  font-size: 16px;
+  margin: 0;
+}
+.furan-page .furan-page__table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  border-spacing: 0;
+  border: 1px solid #ddd;
+  line-height: 1.5;
+  font-size: 16px;
+}
+.furan-page .furan-page__table th,
+.furan-page .furan-page__table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.furan-page .furan-page__table thead th {
+  background: #43844a;
+  color: #fff;
+  font-weight: 700;
+}
+.furan-page .furan-page__table tbody th {
+  font-weight: 600;
+}
+.furan-page .furan-page__table tbody tr:nth-child(even) {
+  background: #f6f7f6;
+}
+.furan-page .furan-page__note {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #626262;
+  margin: 10px 0 0;
+}
+.furan-page .furan-page__parameters {
+  margin: 0;
+}
+.furan-page .furan-page__parameters > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  justify-content: space-between;
+  padding: 9px 0;
+  border-bottom: 1px solid #dce3dc;
+}
+.furan-page .furan-page__parameters dt,
+.furan-page .furan-page__parameters dd {
+  margin: 0;
+}
+.furan-page .furan-page__parameters dd {
+  font-weight: 700;
+  color: #386d3e;
+}
+.furan-page .furan-page__contact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  padding: 24px 28px;
+  margin-top: 48px;
+  border: 1px solid #dce3dc;
+  border-radius: 8px;
+}
+.furan-page .furan-page__contact h2 {
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 700;
+}
+.furan-page .furan-page__contact p {
+  line-height: 1.6;
+  margin: 0;
+}
+.furan-page .furan-page__contact .furan-page__link {
+  margin: 0;
+  flex-shrink: 0;
+}
+.furan-page .furan-page__back {
+  display: inline-block;
+  margin-top: 24px;
+  color: #386d3e;
+  text-decoration: underline;
+}
+@media (max-width: 900px) {
+  .furan-page {
+    padding: 40px 0 60px;
+  }
+  .furan-page .furan-page__directions {
+    gap: 18px;
+  }
+  .furan-page .furan-page__direction-content {
+    padding: 20px;
+  }
+  .furan-page .furan-page__direction-content h2 {
+    font-size: 21px;
+  }
+  .furan-page .furan-page__information,
+  .furan-page .furan-page__product {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+@media (max-width: 640px) {
+  .furan-page {
+    padding: 30px 0 48px;
+  }
+  .furan-page .furan-page__intro {
+    margin-bottom: 24px;
+  }
+  .furan-page .furan-page__intro p {
+    font-size: 16px;
+  }
+  .furan-page .furan-page__directions,
+  .furan-page .furan-page__gallery,
+  .furan-page .furan-page__feature-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .furan-page .furan-page__direction-content,
+  .furan-page .furan-page__benefits,
+  .furan-page .furan-page__contact {
+    padding: 18px;
+  }
+  .furan-page .furan-page__section {
+    margin-top: 36px;
+  }
+  .furan-page .furan-page__section > h2 {
+    font-size: 22px;
+  }
+  .furan-page .furan-page__table {
+    font-size: 14px;
+  }
+  .furan-page .furan-page__table th,
+  .furan-page .furan-page__table td {
+    padding: 9px 10px;
+  }
+  .furan-page .furan-page__contact {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+// Traditional-process hero photograph and benefits.
+.furan-page .furan-page__product-image picture {
+  display: block;
+}
+
+.furan-page .furan-page__traditional-benefits {
+  margin-top: 32px;
+}
+
+.furan-page .furan-page__traditional-benefits ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 32px;
+}
+
+.furan-page .furan-page__traditional-benefits li + li {
+  margin-top: 0;
+}
+
+@media (max-width: 640px) {
+  .furan-page .furan-page__traditional-benefits ul {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
+.furan-page .furan-page__information > .furan-page__product-image {
+  width: 100%;
+  max-width: 500px;
+  justify-self: center;
+}
+
+@media (max-width: 640px) {
+  .furan-page .furan-page__information > .furan-page__product-image {
+    max-width: 100%;
+  }
+}
+
+.furan-page {
+  // Оранжевые заголовки смысловых разделов
+  &__description h2:not(.furan-page__model),
+  &__benefits h2,
+  &__section > h2 {
+    color: #ff801e;
+  }
+
+  // Зелёные акценты технологического процесса
+  &__description h2.furan-page__model,
+  &__plain-list strong,
+  &__feature-grid h3,
+  &__parameters dd,
+  &__benefits h3 {
+    color: #386d3e;
+  }
+}
+.furan-page .furan-page__section > h2 {
+  color: #ff801e;
+}

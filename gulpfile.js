@@ -94,7 +94,7 @@ function watching() {
   watch(["app/scss/**/*.scss"], styles);
   watch(["app/js/**/*.js", "!app/js/main.min.js"], scripts);
   watch(["app/components/*"], pages);
-  watch(["app/*.html"]).on("change", browserSync.reload);
+  watch(["app/*.html", "app/ru/*.html"]).on("change", browserSync.reload);
 }
 
 exports.styles = styles;
@@ -105,5 +105,5 @@ exports.scripts = scripts;
 exports.images = images;
 exports.cleanDist = cleanDist;
 
-exports.build = series(cleanDist, images, build);
+exports.build = series(cleanDist, parallel(styles, scripts), images, build);
 exports.default = parallel(styles, scripts, browsersync, pages, watching);
