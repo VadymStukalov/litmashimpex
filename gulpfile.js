@@ -35,22 +35,26 @@ function pages() {
     .pipe(browserSync.stream());
 }
 
+// function images() {
+//   return src("app/images/**/*")
+//     .pipe(webp({ quality: 85 }))
+//     .pipe(dest("app/images"))
+//     .pipe(src("app/images/**/*"))
+//     .pipe(
+//       imagemin([
+//         imagemin.gifsicle({ interlaced: true }),
+//         imagemin.mozjpeg({ quality: 85, progressive: true }),
+//         imagemin.optipng({ optimizationLevel: 3 }),
+//         imagemin.svgo({
+//           plugins: [{ removeViewBox: true }, { cleanupIDs: false }],
+//         }),
+//       ])
+//     )
+//     .pipe(dest("dist/images"));
+// }
+
 function images() {
-  return src("app/images/**/*")
-    .pipe(webp({ quality: 85 }))
-    .pipe(dest("app/images"))
-    .pipe(src("app/images/**/*"))
-    .pipe(
-      imagemin([
-        imagemin.gifsicle({ interlaced: true }),
-        imagemin.mozjpeg({ quality: 85, progressive: true }),
-        imagemin.optipng({ optimizationLevel: 3 }),
-        imagemin.svgo({
-          plugins: [{ removeViewBox: true }, { cleanupIDs: false }],
-        }),
-      ])
-    )
-    .pipe(dest("dist/images"));
+  return src("app/images/**/*").pipe(dest("dist/images"));
 }
 
 function scripts() {
@@ -78,16 +82,41 @@ function styles() {
     .pipe(browserSync.stream());
 }
 
+// function build() {
+//   return src(
+//     [
+//       "app/css/style.min.css",
+//       "app/fonts/**/*",
+//       "app/js/main.min.js",
+//       "app/**/*.html",
+//     ],
+//     { base: "app" }
+//   ).pipe(dest("dist"));
+// }
+
 function build() {
   return src(
     [
       "app/css/style.min.css",
       "app/fonts/**/*",
       "app/js/main.min.js",
-      "app/**/*.html",
+      "app/favicon.ico",
+      "app/*.html",
+      "app/ru/*.html",
+
+      "!app/ind.html",
+      "!app/page.html",
+      "!app/ru/page.html",
+      "!app/gpc.html",
+      "!app/retina-1x2x.html",
+      "!app/ru/furan_copy.html",
     ],
     { base: "app" }
   ).pipe(dest("dist"));
+}
+
+function copySitemap() {
+  return src("sitemap.xml").pipe(dest("dist"));
 }
 
 function watching() {
@@ -105,5 +134,11 @@ exports.scripts = scripts;
 exports.images = images;
 exports.cleanDist = cleanDist;
 
-exports.build = series(cleanDist, parallel(styles, scripts), images, build);
+exports.build = series(
+  cleanDist,
+  parallel(styles, scripts),
+  images,
+  build,
+  copySitemap
+);
 exports.default = parallel(styles, scripts, browsersync, pages, watching);

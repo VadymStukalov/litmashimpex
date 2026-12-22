@@ -1,1 +1,19 @@
-node_modules
+node_modules/
+
+# System files
+.DS_Store
+
+# Backup directories and archives
+/dist [0-9]*/
+/dist*.zip
+/lmi_*.zip
+/www/
+
+# Experimental pages
+/app/gpc.html
+/app/retina-1x2x.html
+/app/ru/furan_copy.html
+/app/scss/_resin-process copyb.scss
+
+# Backup sitemap
+/sitemap_copy.xml
